@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoMind - Kids AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✦</div>
+                <div class="brand-copy">
+                    <h2>EchoMind</h2>
+                    <span>Your little learning buddy</span>
+                </div>
+            </div>
+
+            <button class="new-chat" id="newChatButton">
+                <span class="new-chat-icon">＋</span>
+                <span>New conversation</span>
+            </button>
+
+            <div class="sidebar-heading">YOUR SPACE</div>
+            <div class="menu-item active">
+                <span class="menu-icon">▣</span><span>AI Assistant</span>
+                <span class="active-indicator"></span>
+            </div>
+            <div class="sidebar-note">
+                <div class="sidebar-note-icon">✨</div>
+                <div>
+                    <strong>Curiosity lives here</strong>
+                    <p>Ask, explore, create and learn something new.</p>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="connection-status">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span id="connectionText">Connecting to EchoMind...</span>
+                </div>
+                <div class="sidebar-footer">Made for curious minds <span>♥</span></div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-title">
+                    <div class="mobile-brand-icon">✦</div>
+                    <div>
+                        <h3>AI Assistant</h3>
+                        <p>Your friendly learning companion</p>
+                    </div>
+                </div>
+                <div class="profile">
+                    <div class="profile-avatar">🧒</div>
+                    <div class="profile-copy">
+                        <strong>Little Explorer</strong>
+                        <small>Ready for an adventure</small>
+                    </div>
+                    <span class="profile-chevron">⌄</span>
+                </div>
+            </header>
+
+            <section class="chat-area" id="chatArea">
+                <div class="welcome-section" id="welcomeSection">
+                    <div class="welcome-orbit orbit-one"></div>
+                    <div class="welcome-orbit orbit-two"></div>
+                    <div class="assistant-avatar">🤖</div>
+                    <div class="welcome-eyebrow"><span></span> YOUR AI COMPANION</div>
+                    <h1>Hey there, <span>Explorer!</span></h1>
+                    <p class="welcome-description">
+                        I'm EchoMind. I'm here to help you learn, solve problems,
+                        discover new things and have fun along the way.
+                    </p>
+                    <div class="suggestion-heading">WHAT SHALL WE EXPLORE TODAY?</div>
+                    <div class="suggestions">
+                        <button class="suggestion" data-message="Help me with mathematics">
+                            <span class="suggestion-icon maths-icon">∑</span>
+                            <span><strong>Maths made fun</strong><small>Let's solve a puzzle</small></span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+                        <button class="suggestion" data-message="Tell me an interesting story">
+                            <span class="suggestion-icon story-icon">📖</span>
+                            <span><strong>Story time</strong><small>Take me on an adventure</small></span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+                        <button class="suggestion" data-message="Teach me an interesting science fact">
+                            <span class="suggestion-icon science-icon">🔭</span>
+                            <span><strong>Science discoveries</strong><small>Explore how things work</small></span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+                        <button class="suggestion" data-message="Give me a creative writing idea">
+                            <span class="suggestion-icon create-icon">🎨</span>
+                            <span><strong>Get creative</strong><small>Make something amazing</small></span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="messages" aria-live="polite"></div>
+            </section>
+
+            <footer class="input-section">
+                <div class="input-shell" id="inputShell">
+                    <input type="text" id="userInput"
+                           placeholder="Ask EchoMind anything..."
+                           autocomplete="off" aria-label="Message EchoMind">
+                    <div class="input-actions">
+                        <button id="micButton" class="icon-button mic-button"
+                                title="Speak to EchoMind" aria-label="Voice input">🎙</button>
+                        <button id="sendButton" class="send-button" aria-label="Send message">
+                            <span>Send</span><span class="send-arrow">➤</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-footer">
+                    <span><span class="sparkle">✦</span> Be curious. There are no silly questions.</span>
+                    <span class="keyboard-hint">Press <kbd>Enter</kbd> to send</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

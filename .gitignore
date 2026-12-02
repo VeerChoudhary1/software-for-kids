@@ -1,0 +1,5 @@
+# EchoMind secrets and virtual environment
+kids_assistant/.env
+kids_assistant/venv/
+kids_assistant/__pycache__/
+kids_assistant/**/__pycache__/

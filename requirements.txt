@@ -1,0 +1,11 @@
+
+pywebview>=5.4
+google-genai>=1.0.0,<3.0.0
+python-dotenv>=1.0.0
+pywin32>=306
+psutil>=6.0.0
+send2trash>=1.8.3
+SpeechRecognition>=3.14.0
+pyttsx3>=2.98
+PyAudio>=0.2.14
+pyinstaller>=6.11.0
