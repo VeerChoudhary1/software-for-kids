@@ -220,17 +220,16 @@ async function sendMessage(text = null, fromVoice = false) {
 
         // Speak the response when the request came from voice.
         if (fromVoice && response && response.success) {
-            try {
-                micButton.classList.add("speaking");
+            micButton.classList.add("speaking");
 
-                await window.pywebview.api.speak_response(reply);
-
-            } catch (voiceError) {
+            Promise.resolve()
+                .then(() => window.pywebview.api.speak_response(reply))
+                .catch(voiceError => {
                 console.error("Voice output error:", voiceError);
-
-            } finally {
-                micButton.classList.remove("speaking");
-            }
+                })
+                .finally(() => {
+                    micButton.classList.remove("speaking");
+                });
         }
 
     } catch (error) {

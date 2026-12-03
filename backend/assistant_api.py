@@ -383,17 +383,22 @@ class AssistantAPI:
                 }
 
             # CREATE FOLDER
+            
             if intent == "create_folder":
 
-                folder_name = item_name or path
+                folder_name = str(item_name or "").strip()
+                parent_path = str(path or "").strip()
+
+                # If Gemini puts the folder name in path instead of item_name.
+                if not folder_name and parent_path:
+                    folder_name = Path(parent_path).name
+                    parent_path = ""
 
                 if not folder_name:
                     return {
                         "success": True,
                         "reply": "What should I name the new folder?"
                     }
-
-                parent_path = path if item_name else ""
 
                 action = self.file_manager.create_folder(
                     folder_name,
@@ -403,8 +408,10 @@ class AssistantAPI:
                 return {
                     "success": action["success"],
                     "reply": action["message"],
-                    "intent": intent
+                    "intent": intent,
+                    "path": action.get("path", "")
                 }
+
 
             # CREATE FILE
             if intent == "create_file":

@@ -179,6 +179,7 @@ function removeTypingIndicator() {
 // SEND MESSAGE
 // ==========================================
 
+
 async function sendMessage(text = null, fromVoice = false) {
     const message = String(
         text !== null ? text : input.value
@@ -197,13 +198,10 @@ async function sendMessage(text = null, fromVoice = false) {
     }
 
     isProcessing = true;
-
     updateButtonStates();
 
     addMessage(message, "user");
-
     input.value = "";
-
     showTypingIndicator();
 
     try {
@@ -218,16 +216,14 @@ async function sendMessage(text = null, fromVoice = false) {
 
         addMessage(reply, "assistant");
 
-        // Speak the response when the request came from voice.
+        // Wait for speech playback to finish.
         if (fromVoice && response && response.success) {
+            micButton.classList.add("speaking");
+
             try {
-                micButton.classList.add("speaking");
-
                 await window.pywebview.api.speak_response(reply);
-
             } catch (voiceError) {
-                console.error("Voice output error:", voiceError);
-
+                console.error("Speech playback error:", voiceError);
             } finally {
                 micButton.classList.remove("speaking");
             }
@@ -245,12 +241,13 @@ async function sendMessage(text = null, fromVoice = false) {
 
     } finally {
         isProcessing = false;
+        micButton.classList.remove("speaking");
 
         updateButtonStates();
-
         input.focus();
     }
 }
+
 
 
 // ==========================================

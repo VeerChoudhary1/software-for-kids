@@ -92,7 +92,12 @@ class FileManager:
                 "I cannot modify your entire user folder."
             )
 
+    
     def create_folder(self, folder_name, parent_path=""):
+        print("CREATE_FOLDER FUNCTION CALLED")
+        print("Folder name received:", repr(folder_name))
+        print("Parent path received:", repr(parent_path))
+
         try:
             if not folder_name or not str(folder_name).strip():
                 return self._result(False, "Please provide a folder name.")
@@ -107,6 +112,9 @@ class FileManager:
                 if parent_path
                 else self.known_folders["documents"].resolve()
             )
+            print("DOCUMENTS PATH:", self.known_folders["documents"].resolve())
+            print("DESKTOP PATH:", self.known_folders["desktop"].resolve())
+            print("SELECTED PARENT:", parent)
 
             parent.mkdir(parents=True, exist_ok=True)
             self._validate_path(parent)
@@ -119,6 +127,8 @@ class FileManager:
 
             target.mkdir()
 
+            print("FOLDER ACTUALLY CREATED:", target.exists(), target)
+
             return self._result(
                 True,
                 f"Folder created successfully: {target}",
@@ -126,7 +136,9 @@ class FileManager:
             )
 
         except Exception as error:
+            print("FOLDER CREATION ERROR:", repr(error))
             return self._result(False, f"Could not create the folder: {error}")
+
 
     def create_file(self, file_name, parent_path=""):
         try:

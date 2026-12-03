@@ -21,16 +21,89 @@ except ImportError:
 class WindowsAppAutomation:
 
     # Known alternative names for common applications.
+    
     APP_ALIASES = {
-        "calculator": ["calc", "windows calculator"],
-        "notepad": ["windows notepad"],
-        "google chrome": ["chrome", "google browser"],
-        "microsoft edge": ["edge"],
-        "visual studio code": ["vs code", "vscode", "code editor"],
-        "paint": ["mspaint", "microsoft paint"],
-        "file explorer": ["explorer", "windows explorer"],
-        "windows media player": ["media player"],
+        "calculator": [
+            "calc",
+            "windows calculator",
+            "plus minus",
+            "plus-minus app",
+            "maths app",
+            "math app",
+            "calculation app",
+            "solve sums",
+            "do maths"
+        ],
+
+        "notepad": [
+            "windows notepad",
+            "text editor",
+            "writing app",
+            "typing app",
+            "write something"
+        ],
+
+        "google chrome": [
+            "chrome",
+            "google browser",
+            "internet browser",
+            "web browser",
+            "open internet",
+            "browse internet"
+        ],
+
+        "microsoft edge": [
+            "edge",
+            "microsoft browser"
+        ],
+
+        "visual studio code": [
+            "vs code",
+            "vscode",
+            "code editor"
+        ],
+
+        "paint": [
+            "mspaint",
+            "microsoft paint",
+            "drawing app",
+            "painting app",
+            "draw something",
+            "make a drawing"
+        ],
+
+        "file explorer": [
+            "explorer",
+            "windows explorer",
+            "my files",
+            "file manager",
+            "folders"
+        ],
+
+        "windows media player": [
+            "media player",
+            "music player",
+            "music app",
+            "play music",
+            "play songs",
+            "listen to music",
+            "listen to songs",
+            "song player",
+            "audio player",
+            "gaane chalao",
+            "gaane sunao"
+        ],
+
+        "photos": [
+            "photo app",
+            "pictures",
+            "my pictures",
+            "photo viewer",
+            "image viewer",
+            "show my photos"
+        ]
     }
+
 
     def __init__(self):
 

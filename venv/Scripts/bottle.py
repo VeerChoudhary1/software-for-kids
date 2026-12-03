@@ -1,4 +1,4 @@
-#!E:\kids_assistant\venv\Scripts\python.exe
+#!C:\Users\veerc\OneDrive\Documents\GitHub\kids_assistant\venv\Scripts\python.exe
 # -*- coding: utf-8 -*-
 from __future__ import print_function
 """
